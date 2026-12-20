@@ -22,24 +22,31 @@ public class TestDriver {
 		
 		Travel travel=new Travel();
 		Scanner sc=new Scanner(System.in);
-		
 		//check whether the driver is related to the category car or not.
-		System.out.println(travel.isCarDriver(driver1));
+		Driver carDriverCheck=new Driver();
+		System.out.println(travel.isCarDriver(driver,carDriverCheck));
+		
+		System.out.println("\n--------------------\n");
 		
 		//retrive the driver by driverId.
 		System.out.println("Enter Driver Id : ");
 		int driverIdCheck=sc.nextInt();
 		sc.nextLine();
 		System.out.println(travel.retrivebyDriverId(driver, driverIdCheck));
-
-		System.out.println("Enter category of Driver : ");
-		String CategoryOfDriver=sc.nextLine();
+		
+		System.out.println("\n--------------------\n");
 		
 		//retriving the count of drivers present in a particular category.
+		System.out.println("Enter category of Driver : ");
+		String CategoryOfDriver=sc.nextLine();
 		System.out.println(travel.RetriveCountOfDriver(driver, CategoryOfDriver));
+		
+		System.out.println("\n--------------------\n");
 		
 		//retriving the drivers present in a particular category.
 		System.out.println(travel.retriveDriver(driver, CategoryOfDriver));
+		
+		System.out.println("\n--------------------\n");
 		
 		//retriving the driver, who travelled maximum distance. 
 		System.out.println(travel.RetriveMaximumDistanceTravelledDriver(driver));

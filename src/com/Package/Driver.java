@@ -1,13 +1,17 @@
 package com.Package;
 
+import java.util.Scanner;
+
 public class Driver {
 	private int driverId;
 	private String category;
 	private String driverName;
 	private double totalDistance;
-
+	Scanner sc=new Scanner(System.in);
 	public Driver() {
-
+		System.out.println("Enter Driver name to check that he is car driver or not : ");
+		String DriverName=sc.nextLine();
+		this.driverName = DriverName;
 	}
 
 	public Driver(int driverId, String category, String driverName, double totalDistance) {

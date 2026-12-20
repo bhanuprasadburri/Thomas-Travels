@@ -4,27 +4,32 @@ import java.util.ArrayList;
 
 public class Travel {
 	
-	public boolean isCarDriver(Driver driver) {
-		System.out.println(driver.getDriverName()+" is Car Driver?");
-		return driver.getCategory().equalsIgnoreCase("car");
+	public boolean isCarDriver(ArrayList<Driver> driverList, Driver driver) {
+		for(Driver d:driverList) {
+			if(d.getDriverName().equalsIgnoreCase(driver.getDriverName())) {
+				System.out.println("Is "+driver.getDriverName()+" Car Driver?");
+				return "car".equalsIgnoreCase(d.getCategory());
+			}
+		}
+		return false;
 	}
 	
-	public String retrivebyDriverId(ArrayList<Driver> driver,int driverId) {
-		for(Driver driverList:driver) {
-			if(driverId==driverList.getDriverId()) {
+	public String retrivebyDriverId(ArrayList<Driver> driverList,int driverId) {
+		for(Driver d:driverList) {
+			if(driverId==d.getDriverId()) {
 				System.out.println("Driver with Id "+driverId+" is present in the list.");
-				return "Driver name is "+driverList.getDriverName()
-				+" Belonging to the category "+driverList.getCategory()
-				+" traveled "+driverList.getTotalDistance()+ "KM so far.";
+				return "Driver name is "+d.getDriverName()
+				+" Belonging to the category "+d.getCategory()
+				+" traveled "+d.getTotalDistance()+ "KM so far.";
 			}
 		}
 		return "No Driver Found";
 	}
 	
-	public int RetriveCountOfDriver(ArrayList<Driver> driver, String Category) {
+	public int RetriveCountOfDriver(ArrayList<Driver> driverList, String Category) {
 		int driversCount=0;
-		for(Driver driverList:driver) {
-			if(Category.equalsIgnoreCase(driverList.getCategory())) {
+		for(Driver d:driverList) {
+			if(Category.equalsIgnoreCase(d.getCategory())) {
 				driversCount++;
 			}
 		}
@@ -32,22 +37,22 @@ public class Travel {
 		return driversCount;
 	}
 	
-	public ArrayList<Driver> retriveDriver(ArrayList<Driver> driver, String Category){
+	public ArrayList<Driver> retriveDriver(ArrayList<Driver> driverList, String Category){
 		ArrayList<Driver> driverNames=new ArrayList<Driver>();
-		for(Driver driverList:driver) {
-			if(Category.equalsIgnoreCase(driverList.getCategory())) {
-				driverNames.add(driverList);
+		for(Driver d:driverList) {
+			if(Category.equalsIgnoreCase(d.getCategory())) {
+				driverNames.add(d);
 			}
 		}
 		System.out.println("List of drivers in "+Category+" category.");
 		return driverNames;
 	}
 	
-	public Driver RetriveMaximumDistanceTravelledDriver(ArrayList<Driver> driver) {
-		Driver maxDistanceDriver=driver.get(0);
-		for(Driver driverList:driver) {
-			if(maxDistanceDriver.getTotalDistance()<driverList.getTotalDistance()) {
-				maxDistanceDriver=driverList;
+	public Driver RetriveMaximumDistanceTravelledDriver(ArrayList<Driver> driverList) {
+		Driver maxDistanceDriver=driverList.get(0);
+		for(Driver d:driverList) {
+			if(maxDistanceDriver.getTotalDistance()<d.getTotalDistance()) {
+				maxDistanceDriver=d;
 			}
 		}
 		System.out.print("The maximum distance was travelled by: ");

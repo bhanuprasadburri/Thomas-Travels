@@ -1,120 +1,130 @@
 # Thomas Travels
 
-Thomas Travels is a Java console application that stores and analyzes information about drivers used by a travel service. The project demonstrates basic object-oriented programming, `ArrayList` processing, and console input in Java.
+Thomas Travels is a Java console application that demonstrates basic object-oriented programming with an `ArrayList` of drivers. It creates a sample fleet, checks drivers by category and ID, and calculates category totals and maximum distance traveled.
 
 ## Features
 
-- Create and store drivers with an ID, name, category, and total distance traveled.
-- Check whether a driver belongs to the **Car** category.
-- Search for a driver by ID.
-- Count drivers in a category.
-- Retrieve all drivers in a category.
-- Find the driver who has traveled the greatest distance.
+- Store drivers with an ID, name, category, and total distance.
+- Check whether a named driver belongs to the `Car` category.
+- Find a driver from the list by ID.
+- Count drivers in a selected category.
+- List drivers in a selected category.
+- Find the driver with the greatest total distance.
 
-## Technologies
+## Requirements
 
-- Java 8 (Java SE 1.8)
-- Eclipse Java project
-- Standard Java libraries
+- Java SE 8 or later
+- Eclipse is optional; the project can also be run from a terminal
+
+The Eclipse project is configured for `JavaSE-1.8`, uses `src` as the source folder, and writes compiled classes to `bin`.
 
 ## Project Structure
 
 ```text
 Thomas Travels/
-|-- src/
-|   `-- com/
-|       `-- Package/
-|           |-- Driver.java
-|           |-- Travel.java
-|           `-- TestDriver.java
-|-- bin/
-|   `-- com/
-|       `-- Package/
-|           |-- Driver.class
-|           |-- Travel.class
-|           `-- TestDriver.class
-|-- Thomas Travels.pdf
-|-- .classpath
-`-- .project
+├── src/
+│   └── com/
+│       └── Package/
+│           ├── Driver.java
+│           ├── Travel.java
+│           └── TestDriver.java
+├── bin/
+│   └── com/
+│       └── Package/
+│           ├── Driver.class
+│           ├── Travel.class
+│           └── TestDriver.class
+├── Thomas Travels.pdf
+├── .classpath
+└── .project
 ```
 
-## Classes
+## Data Model
 
 ### `Driver`
 
-Represents a travel driver.
+Located in `src/com/Package/Driver.java`.
 
 | Field | Type | Description |
 |---|---|---|
-| `driverId` | `int` | Unique driver identifier |
-| `category` | `String` | Driver category, such as Auto, Car, or Lorry |
+| `driverId` | `int` | Unique identifier for the driver |
+| `category` | `String` | Vehicle category, such as `Car`, `Lorry`, or `Auto` |
 | `driverName` | `String` | Driver name |
 | `totalDistance` | `double` | Total distance traveled in kilometers |
 
-The class includes getters and setters for all fields.
+The default `Driver()` constructor prompts for a driver name. The parameterized constructor initializes a driver record without prompting.
 
 ### `Travel`
 
-Provides operations for a list of `Driver` objects:
+Located in `src/com/Package/Travel.java`, this class operates on an `ArrayList<Driver>`:
 
-- `isCarDriver(Driver driver)` - checks whether the driver's category is `Car`.
-- `retrivebyDriverId(ArrayList<Driver> driver, int driverId)` - finds a driver by ID and returns a formatted description.
-- `RetriveCountOfDriver(ArrayList<Driver> driver, String category)` - counts drivers in the requested category.
-- `retriveDriver(ArrayList<Driver> driver, String category)` - returns drivers belonging to the requested category.
-- `RetriveMaximumDistanceTravelledDriver(ArrayList<Driver> driver)` - returns the driver with the greatest `totalDistance`.
+| Method | Return type | Description |
+|---|---|---|
+| `isCarDriver(ArrayList<Driver>, Driver)` | `boolean` | Matches the supplied driver name and checks whether it belongs to the `Car` category |
+| `retrivebyDriverId(ArrayList<Driver>, int)` | `String` | Finds a driver ID and returns a formatted driver description |
+| `RetriveCountOfDriver(ArrayList<Driver>, String)` | `int` | Counts drivers in a category |
+| `retriveDriver(ArrayList<Driver>, String)` | `ArrayList<Driver>` | Returns the drivers in a category |
+| `RetriveMaximumDistanceTravelledDriver(ArrayList<Driver>)` | `Driver` | Returns the driver with the greatest recorded distance |
 
-Category comparisons are case-insensitive.
+Category comparisons in `Travel` are case-insensitive.
 
 ### `TestDriver`
 
-Contains the `main` method and sample data for five drivers. It demonstrates every operation in `Travel` and accepts:
-
-1. A driver ID.
-2. A driver category.
-
-## How to Run
-
-### Eclipse
-
-1. Open Eclipse.
-2. Import the project using **File > Import > General > Existing Projects into Workspace**.
-3. Select this project directory.
-4. Open `src/com/Package/TestDriver.java`.
-5. Run the file as a Java application.
-
-### Command Line
-
-Compile from the project directory:
-
-```powershell
-javac -d bin src\com\Package\Driver.java src\com\Package\Travel.java src\com\Package\TestDriver.java
-```
-
-Run the application:
-
-```powershell
-java -cp bin com.Package.TestDriver
-```
-
-The application will first ask for a driver ID and then a category.
-
-## Example Input
-
-```text
-Enter Driver Id :
-102
-Enter category of Driver :
-Car
-```
-
-Expected data includes:
+Located in `src/com/Package/TestDriver.java`, this is the console entry point. It initializes five drivers:
 
 | ID | Name | Category | Distance |
-|---|---|---|---|
+|---:|---|---|---:|
 | 100 | Bhanu | Car | 599.0 km |
 | 101 | Jafeer | Lorry | 699.99 km |
 | 102 | SaiNadh | Car | 899.0 km |
 | 103 | Santosh | Auto | 999.99 km |
 | 104 | Pavan | Lorry | 799.0 km |
 
-For the example input, driver 102 is returned and the Car category has two drivers. The maximum-distance driver is Santosh, with `999.99 km`.
+## Run the Application
+
+### Eclipse
+
+1. Open Eclipse and import the project with **File > Import > General > Existing Projects into Workspace**.
+2. Select this project directory.
+3. Open `src/com/Package/TestDriver.java`.
+4. Run it as a Java application.
+
+### PowerShell or Command Prompt
+
+From the project root, compile the sources:
+
+```powershell
+javac -d bin src\com\Package\Driver.java src\com\Package\Travel.java src\com\Package\TestDriver.java
+```
+
+Run the console application:
+
+```powershell
+java -cp bin com.Package.TestDriver
+```
+
+## Interactive Input
+
+The application prompts for:
+
+1. A driver name to check for `Car` category membership.
+2. A driver ID.
+3. A driver category.
+
+Example:
+
+```text
+Enter Driver name to check that he is car driver or not :
+SaiNadh
+Enter Driver Id :
+102
+Enter category of Driver :
+Car
+```
+
+For this example:
+
+- `SaiNadh` is a `Car` driver.
+- Driver ID `102` belongs to `SaiNadh`.
+- The `Car` category contains 2 drivers.
+- The maximum-distance driver is `Santosh`, at `999.99 KM`.
